@@ -3,6 +3,8 @@
 Apprendre les notes d'une boîte à musique à partir d'un seul enregistrement, par IS-NMF basse résolution.
 
 - `pas_a_pas.ipynb` : toute l'analyse expliquée, avec les vérifications. **Commencer ici.**
+- `conditionnement.ipynb` : somme des bins, bruit `eps[f]`, critère KS avec la loi gamma, parcimonie et volume.
+- `conditionnement.py`, `experiences.py` : le code de ce second notebook.
 - `boite.py` : spectrogramme, réduction à 32 demi-tons, IS-NMF, statistique KS.
 - `melodie.py` : comparaison des activations à la partition.
 - `sons.py`, `page.py`, `page_modele.html` : sons appris et page de démo (`../docs/index.html`).
