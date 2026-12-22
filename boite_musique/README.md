@@ -1,0 +1,14 @@
+# Boîte à musique
+
+Apprendre les notes d'une boîte à musique à partir d'un seul enregistrement, par IS-NMF basse résolution.
+
+- `pas_a_pas.ipynb` : toute l'analyse expliquée, avec les vérifications. **Commencer ici.**
+- `boite.py` : spectrogramme, réduction à 32 demi-tons, IS-NMF, statistique KS.
+- `melodie.py` : comparaison des activations à la partition.
+- `sons.py`, `page.py`, `page_modele.html` : sons appris et page de démo (`../docs/index.html`).
+- `analyse.py` : la décomposition et le balayage de K en ligne de commande.
+
+L'enregistrement `petit_navire.wav` n'est pas dans le dépôt. Il faut le placer dans ce dossier.
+
+    pip install -r requirements.txt
+    jupyter notebook pas_a_pas.ipynb
