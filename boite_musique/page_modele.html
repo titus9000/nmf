@@ -17,11 +17,12 @@ label{display:grid;gap:4px;font-size:14px;color:var(--doux)}
 select,button{font:inherit;min-height:44px;padding:6px 14px;border:1px solid var(--trait);border-radius:4px;background:var(--carte);color:var(--encre);max-width:100%}
 #jouer{background:var(--laiton);border-color:var(--laiton);color:#17191c;min-width:110px;cursor:pointer}
 :focus-visible{outline:2px solid var(--laiton);outline-offset:2px}
-canvas{display:block;width:100%;height:240px;background:var(--carte);border:1px solid var(--trait);border-bottom:0}
-#peigne{display:grid;grid-template-columns:repeat(13,1fr);border:1px solid var(--trait);background:var(--carte);height:150px}
-#peigne button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--doux);min-width:0}
+#boite{display:grid;grid-template-columns:clamp(104px,20%,160px) minmax(0,1fr);height:392px;border:1px solid var(--trait);background:var(--carte)}
+canvas{display:block;width:100%;height:100%;border-left:1px solid var(--trait)}
+#peigne{display:flex;flex-direction:column-reverse}
+#peigne button{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:1;color:var(--doux);padding-left:10px;min-height:0}
 #peigne button:focus-visible{outline:2px solid var(--laiton);outline-offset:-2px}
-#peigne i{width:56%;background:var(--acier);border-radius:0 0 3px 3px;margin-bottom:6px}
+#peigne i{height:56%;background:var(--acier);border-radius:3px 0 0 3px}
 #peigne .on i{background:var(--laiton)}#peigne .on{color:var(--encre)}
 </style>
 </head>
@@ -34,8 +35,8 @@ canvas{display:block;width:100%;height:240px;background:var(--carte);border:1px 
 <label>Tempo<select id="tempo"><option value="0.8">Lent</option><option value="1" selected>Normal</option><option value="1.25">Rapide</option></select></label>
 <button id="jouer">Jouer</button>
 </div>
-<canvas id="cylindre" aria-label="Les picots du cylindre descendent vers les lamelles"></canvas>
-<div id="peigne"></div>
+<div id="boite"><div id="peigne"></div>
+<canvas id="cylindre" role="img" aria-label="La mélodie défile de droite à gauche vers les lamelles, notes aiguës en haut"></canvas></div>
 <p class="doux">Touchez une lamelle pour l'entendre seule. « Extrait » est le son de l'enregistrement, isolé par le masque de la NMF. « Modèle » est une synthèse : fréquences et amplitudes des partiels lues dans W, vitesse d'extinction lue dans H.</p>
 </main>
 <script>
@@ -67,7 +68,7 @@ async function audio(){
   await Promise.all(Object.entries(SONS).map(async([k,b])=>{const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));tampons[k]=await ctx.decodeAudioData(u.buffer)}))}
  if(ctx.state=="suspended")await ctx.resume()}
 function note(midi,quand,g){const s=ctx.createBufferSource(),v=ctx.createGain();s.buffer=tampons[midi+"_"+$("son").value];v.gain.value=g;s.connect(v).connect(jeu?jeu.bus:sortie);s.start(quand)}
-const touches=NOTES.map((n,i)=>{const b=document.createElement("button"),l=document.createElement("i");l.style.height=110-i*5+"px";b.append(l,n.nom);b.title=n.f0+" Hz";
+const touches=NOTES.map((n,i)=>{const b=document.createElement("button"),l=document.createElement("i");l.style.width=62-i*3+"%";b.append(n.nom,l);b.title=n.f0+" Hz";
  b.onclick=async()=>{await audio();note(n.midi,ctx.currentTime,.8);allume(i)};$("peigne").append(b);return b});
 function allume(i){touches[i].classList.add("on");clearTimeout(touches[i].m);touches[i].m=setTimeout(()=>touches[i].classList.remove("on"),220)}
 function stop(){if(!jeu)return;jeu.bus.gain.setTargetAtTime(0,ctx.currentTime,.03);jeu=null;$("jouer").textContent="Jouer"}
@@ -82,11 +83,11 @@ setInterval(()=>{if(!jeu)return;const{p,pas,t0}=jeu;
  if(ctx.currentTime>t0+p.fin*pas+1.5)stop()},100);
 const cv=$("cylindre"),g=cv.getContext("2d");
 function dessine(){const r=devicePixelRatio||1,L=cv.clientWidth,h=cv.clientHeight;if(cv.width!=Math.round(L*r)||cv.height!=Math.round(h*r)){cv.width=Math.round(L*r);cv.height=Math.round(h*r)}
- g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,L,h);const st=getComputedStyle(document.documentElement),w=L/13;
- g.strokeStyle=st.getPropertyValue("--trait");for(let i=1;i<13;i++){g.beginPath();g.moveTo(i*w,0);g.lineTo(i*w,h);g.stroke()}
+ g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,L,h);const st=getComputedStyle(document.documentElement),w=h/13;
+ g.strokeStyle=st.getPropertyValue("--trait");for(let i=1;i<13;i++){g.beginPath();g.moveTo(0,i*w);g.lineTo(L,i*w);g.stroke()}
  const p=jeu?jeu.p:partition(AIRS[$("air").value]),t=jeu?(ctx.currentTime-jeu.t0)/jeu.pas:-.4;
  g.fillStyle=st.getPropertyValue("--laiton");
- for(const e of p.ev){const y=h-(e.t-t)*30,i=NOTES.findIndex(n=>n.midi==e.midi);if(y>-8&&y<h+4){g.beginPath();g.arc((i+.5)*w,y,e.g>.5?6:3.5,0,7);g.fill()}}
+ for(const e of p.ev){const x=(e.t-t)*42,i=NOTES.findIndex(n=>n.midi==e.midi);if(x>-8&&x<L+8){g.beginPath();g.arc(x,h-(i+.5)*w,e.g>.5?6:3.5,0,7);g.fill()}}
  if(jeu)while(jeu.vu<p.ev.length&&p.ev[jeu.vu].t<=t){allume(NOTES.findIndex(n=>n.midi==p.ev[jeu.vu].midi));jeu.vu++}
  requestAnimationFrame(dessine)}
 dessine();
