@@ -12,6 +12,7 @@ Apprendre les notes d'une boîte à musique à partir d'un seul enregistrement, 
 - `cylindre.py`, `picots.csv` : la mélodie lue sur le cylindre (vidéo), et son calage sur un enregistrement.
 - `onsets.ipynb`, `onsets.py` : les attaques de la NMF ramenées au tour de cylindre, et la piste à réécouter.
 - `prise_lente.ipynb`, `prise_lente.py` : la prise à manivelle très lente, presque monophonique : notes alignées sur les picots, excitation comparée d'une prise à l'autre.
+- `modes.ipynb`, `modes.py` : partiels des lamelles, harmoniques ou inharmoniques, comparés à une poutre encastrée-libre.
 - `boite.py` : spectrogramme, réduction à 32 demi-tons, IS-NMF, statistique KS.
 - `melodie.py` : comparaison des activations à la partition.
 - `sons.py`, `page.py`, `page_modele.html` : sons appris et page de démo (`../docs/index.html`).
