@@ -13,12 +13,17 @@ Apprendre les notes d'une boîte à musique à partir d'un seul enregistrement, 
 - `onsets.ipynb`, `onsets.py` : les attaques de la NMF ramenées au tour de cylindre, et la piste à réécouter.
 - `prise_lente.ipynb`, `prise_lente.py` : la prise à manivelle très lente, presque monophonique : notes alignées sur les picots, excitation comparée d'une prise à l'autre.
 - `modes.ipynb`, `modes.py` : partiels des lamelles, harmoniques ou inharmoniques, comparés à une poutre encastrée-libre.
+- `donnees.py` : trouve les enregistrements, et les télécharge s'ils manquent.
 - `boite.py` : spectrogramme, réduction à 32 demi-tons, IS-NMF, statistique KS.
 - `melodie.py` : comparaison des activations à la partition.
 - `sons.py`, `page.py`, `page_modele.html` : sons appris et page de démo (`../docs/index.html`).
 - `analyse.py` : la décomposition et le balayage de K en ligne de commande.
 
-Les enregistrements `petit_navire.wav` et `ZOOM0008.WAV` ne sont pas dans le dépôt. Il faut les placer dans ce dossier.
+Les enregistrements ne sont pas dans le dépôt : ils sont sur <https://www.edumath.net/research/boite_musique/>. Les notebooks les téléchargent au premier lancement, puis réutilisent la copie locale.
+
+- `petit_navire.wav` (6 Mo), `ZOOM0008.WAV` (62 Mo), `ZOOM0009.WAV` (183 Mo) ; la vidéo du cylindre, `VID_20261223_140916.mp4` (95 Mo), ne sert à aucun calcul.
+- Pour tout récupérer d'avance : `python donnees.py`.
+- Si vous avez déjà les fichiers ailleurs, indiquez leur dossier dans la variable d'environnement `DOSSIER_BOITE` : rien n'est téléchargé.
 
     pip install -r requirements.txt
     jupyter notebook pas_a_pas.ipynb

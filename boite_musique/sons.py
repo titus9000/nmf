@@ -17,6 +17,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import find_peaks
 
+from donnees import enregistrement
 from boite import (HOP, MIDI_MIN, N_FFT, bandes_demi_tons, meilleur, nom_note,
                    spectrogramme)
 
@@ -130,4 +131,4 @@ def main(wav, docs):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(enregistrement(sys.argv[1]), sys.argv[2])
