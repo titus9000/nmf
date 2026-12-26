@@ -48,17 +48,21 @@ def forme_notes(S, bandes, part=0.05):
     return np.array(out)
 
 
-def bruit_par_bande(S, bandes, part=0.05):
-    """eps[f] : energie moyenne du bruit dans chaque bande.
+def bruit_sur_trames(S, bandes, trames):
+    """eps[f] : energie moyenne du bruit dans chaque bande, sur des trames choisies.
 
-    On prend les trames les plus calmes, puis la mediane sur les bins ET les
-    trames : une note qui resonne encore n'occupe que quelques bins, la mediane
-    l'ignore. Mediane d'une exponentielle = ln 2 fois sa moyenne.
+    On prend la mediane sur les bins ET les trames : une note qui resonne encore,
+    ou un petit bruit bref, n'en occupe qu'une partie, et la mediane l'ignore.
+    Mediane d'une exponentielle = ln 2 fois sa moyenne.
     """
+    return np.array([len(b) * np.median(S[b][:, trames]) / np.log(2) for b in bandes])
+
+
+def bruit_par_bande(S, bandes, part=0.05):
+    """eps[f] sans silence connu : bruit_sur_trames sur la part des trames les plus calmes."""
     E = S[np.concatenate(bandes)].sum(axis=0)
     calmes = E <= np.quantile(E, part)
-    eps = np.array([len(b) * np.median(S[b][:, calmes]) / np.log(2) for b in bandes])
-    return eps, calmes
+    return bruit_sur_trames(S, bandes, calmes), calmes
 
 
 # ---------------------------------------------------------------- IS-NMF
