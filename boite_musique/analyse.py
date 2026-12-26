@@ -1,6 +1,6 @@
 """Decomposition a K=18, balayage de K avec le critere KS, figures.
 
-usage : python analyse.py enregistrement.wav dossier_sortie
+usage : python analyse.py petit_navire.wav dossier_sortie
 """
 import json
 import sys
@@ -13,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from donnees import enregistrement
 from boite import (F_BANDES, MIDI_MIN, bandes_demi_tons, ks, meilleur,
                    nom_note, spectrogramme)
 
@@ -79,4 +80,4 @@ def main(wav, sortie):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(enregistrement(sys.argv[1]), sys.argv[2])
